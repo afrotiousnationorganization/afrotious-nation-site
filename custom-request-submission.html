@@ -187,6 +187,58 @@
 
     <label>Email Address</label>
     <input type="email" name="email" required>
+<!-- Stripe Payment Verification Section -->
+
+<label for="payment-status">Have You Already Paid?</label>
+<select id="payment-status" name="payment-status" required>
+  <option value="">Select an option</option>
+  <option value="Yes">Yes, I have already paid</option>
+  <option value="No">No, I have not paid yet</option>
+</select>
+
+<div id="stripe-payment-section" style="display:none;">
+
+  <label for="stripe-reference">
+    Stripe Receipt Number or Payment Reference
+  </label>
+
+  <input
+    type="text"
+    id="stripe-reference"
+    name="stripe-reference"
+    placeholder="Enter your Stripe receipt or payment reference"
+  >
+
+  <p style="font-size:0.85rem; color:#C8A2C8;">
+    If you have already paid, enter the payment reference
+    from your Stripe confirmation or receipt email.
+    This helps Afrotious Nation locate your payment
+    and match it to your custom request.
+  </p>
+
+</div>
+
+<script>
+document.getElementById("payment-status")
+  .addEventListener("change", function() {
+
+    const paymentSection =
+      document.getElementById("stripe-payment-section");
+
+    const referenceInput =
+      document.getElementById("stripe-reference");
+
+    if (this.value === "Yes") {
+      paymentSection.style.display = "block";
+      referenceInput.required = true;
+    } else {
+      paymentSection.style.display = "none";
+      referenceInput.required = false;
+      referenceInput.value = "";
+    }
+
+  });
+</script>
 
     <label>Type of Item</label>
     <select name="item-type" required>
